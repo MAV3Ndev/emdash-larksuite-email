@@ -1,0 +1,61 @@
+{
+  "name": "@mav3ndev/emdash-larksuite-email",
+  "version": "0.1.0",
+  "description": "LarkSuite Mail transport plugin for EmDash.",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./admin": {
+      "types": "./dist/admin.d.ts",
+      "import": "./dist/admin.js"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "prepack": "npm run build",
+    "prepublishOnly": "npm run typecheck",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  },
+  "keywords": [
+    "emdash",
+    "emdash-plugin",
+    "larksuite",
+    "email",
+    "mail"
+  ],
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/MAV3Ndev/emdash-larksuite-email.git"
+  },
+  "bugs": {
+    "url": "https://github.com/MAV3Ndev/emdash-larksuite-email/issues"
+  },
+  "homepage": "https://github.com/MAV3Ndev/emdash-larksuite-email#readme",
+  "publishConfig": {
+    "access": "public"
+  },
+  "peerDependencies": {
+    "emdash": ">=0.27.0",
+    "react": ">=18.0.0",
+    "react-dom": ">=18.0.0"
+  },
+  "dependencies": {
+    "@cloudflare/kumo": "^2.6.0"
+  },
+  "devDependencies": {
+    "@types/react": "^19.2.0",
+    "emdash": "^0.27.0",
+    "typescript": "^5.9.0"
+  }
+}
